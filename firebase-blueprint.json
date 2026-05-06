@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Resume": {
+      "title": "Resume",
+      "description": "User's resume data",
+      "type": "object",
+      "properties": {
+        "personalInfo": { "type": "object" },
+        "experience": { "type": "array" },
+        "education": { "type": "array" },
+        "skills": { "type": "array" },
+        "projects": { "type": "array" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "Evaluation": {
+      "title": "Evaluation",
+      "description": "AI generated evaluation of a resume",
+      "type": "object",
+      "properties": {
+        "atsScore": { "type": "number" },
+        "jdMatchScore": { "type": "number" },
+        "strengths": { "type": "array" },
+        "weaknesses": { "type": "array" },
+        "suggestions": { "type": "object" },
+        "improvedProject": { "type": "string" },
+        "actionVerbs": { "type": "array" },
+        "resumeId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["atsScore", "userId", "createdAt"]
+    },
+    "Artifact": {
+      "title": "Artifact",
+      "description": "General career artifact (cover letter, roadmap, bio, etc)",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["cover-letter", "linkedin-bio", "roadmap", "interview-prep"] },
+        "content": { "type": "string" },
+        "data": { "type": "object" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "metadata": { "type": "object" }
+      },
+      "required": ["type", "content", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/resumes/{resumeId}": {
+      "schema": "Resume",
+      "description": "Collection of resumes for a specific user"
+    },
+    "/users/{userId}/evaluations/{evaluationId}": {
+      "schema": "Evaluation",
+      "description": "Collection of evaluations for a specific user"
+    },
+    "/users/{userId}/artifacts/{artifactId}": {
+      "schema": "Artifact",
+      "description": "Collection of career artifacts for a specific user"
+    }
+  }
+}
